@@ -5,9 +5,13 @@ import java.util.Set;
 public class Fungus {
     protected final static int spreadingRadius = 3;
     protected final World world;
+    protected int age;
+    protected final double deathAge;
 
-    Fungus(World world) {
+    Fungus(World world, Animal animal) {
         this.world = world;
+        age = 0;
+        deathAge = animal.getStrength();
     }
 
     public void place() {
@@ -32,5 +36,15 @@ public class Fungus {
 
     protected void die() {
         if (!spread()) world.delete(this);
+    }
+
+    public void act(World world) {
+
+        if (age >= deathAge) die();
+        else {
+            age++;
+        }
+
+
     }
 }

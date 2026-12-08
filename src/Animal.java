@@ -46,4 +46,8 @@ public class Animal {
         world.delete(this);
         new Cadaver(world, this);
     }
+
+    protected double getStrength() {
+        return strength;
+    }
 }

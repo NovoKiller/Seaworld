@@ -8,21 +8,24 @@ class Cadaver implements Consumable, Actor {
     private double ENERGYRETURN;
     private final World world;
     private Fungus funguy;
+    private Animal animal;
 
     public Cadaver(World world, Animal animal) {
         this.world = world;
-        ENERGYRETURN = animal.strength * 10;
+        ENERGYRETURN = animal.getStrength() * 10;
         this.age = 0;
         this.deathAge = 10 + new Random().nextInt(-4, 4);
         this.funguy = null;
+        this.animal = animal;
     }
 
     public Cadaver(World world, Animal animal, Fungus funguy) {
         this.world = world;
-        ENERGYRETURN = animal.strength * 10;
+        ENERGYRETURN = animal.getStrength() * 10;
         this.age = 0;
         this.deathAge = 20 + new Random().nextInt(-4, 4);
         this.funguy = funguy;
+        this.animal = animal;
     }
 
     public void setFungus(Fungus funguy) {
@@ -30,7 +33,7 @@ class Cadaver implements Consumable, Actor {
     }
 
     public void eat() {
-        world.delete(this);
+        die();
     }
 
     public double energyReturn() {
@@ -39,7 +42,7 @@ class Cadaver implements Consumable, Actor {
 
     public void die() {
         world.delete(this);
-        new Fungus(world).place();
+        if (funguy != null) new Fungus(world, animal).place();
     }
 
     @Override
