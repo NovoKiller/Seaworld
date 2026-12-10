@@ -25,14 +25,16 @@ public class Fungus implements Actor {
 
     public boolean spread() {
         Set<Location> nearbyTiles = world.getSurroundingTiles(world.getLocation(this), spreadingRadius);
+        boolean infected = false;
         for (Location location : nearbyTiles) {
             Object tileContent = world.getTile(location);
+            if (tileContent == this) continue;
             if (tileContent instanceof Cadaver cadaver) {
                 infect(cadaver);
-                return true;
+                infected = true;
             }
         }
-        return false;
+        return infected;
     }
 
     protected void die() {
