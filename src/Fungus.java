@@ -1,8 +1,9 @@
 import itumulator.world.Location;
 import itumulator.world.World;
+import itumulator.simulator.Actor;
 import java.util.Set;
 
-public class Fungus {
+public class Fungus implements Actor {
     protected final static int spreadingRadius = 3;
     protected final World world;
     protected int age;
@@ -38,12 +39,12 @@ public class Fungus {
         if (!spread()) world.delete(this);
     }
 
+    @Override
     public void act(World world) {
 
         if (age >= deathAge) die();
-        else {
-            age++;
-        }
+        else age++;
+        
 
 
     }
